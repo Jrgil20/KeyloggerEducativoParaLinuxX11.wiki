@@ -1,8 +1,8 @@
 El objetivo de esta hoja de práctica es orientar respecto a la elaboración y montaje de la Práctica del Proyecto 
 
-1. Ejecución de la práctica: 
+1. Ejecución de la práctica:
 
-·  Identificar y describir los pasos a seguir para simular el ataque 
+- Identificar y describir los pasos a seguir para simular el ataque 
 
 - Selección, descarga, configuración, etc., de la(s) máquina(s) virtuales que conforman el escenario propuesto. 
 - Herramientas  empleadas,  con  sus  respectivas  versiones  y funcionalidades: 
