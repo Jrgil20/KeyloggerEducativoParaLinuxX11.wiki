@@ -22,7 +22,7 @@ El presente informe documenta los resultados de una auditoría de seguridad cont
 
 ### 1.1 Contexto del Proyecto
 
-El presente informe detalla los resultados obtenidos tras la ejecución del proyecto "Keylogger Educativo para Linux X11". El objetivo principal fue **validar experimentalmente las carencias de seguridad del protocolo X11** mediante el desarrollo de un artefacto de software capaz de interceptar eventos de entrada sin privilegios de administración.
+El presente informe detalla los resultados obtenidos tras la ejecución del proyecto "Keylogger Educativo para Linux X11", el objetivo principal fue **validar experimentalmente las carencias de seguridad del protocolo X11** mediante el desarrollo de un artefacto de software capaz de interceptar eventos de entrada sin privilegios de administración.
 
 ### 1.2 Alcance de la Práctica
 
@@ -58,15 +58,16 @@ El alcance del proyecto cubrió las siguientes fases:
 
 | Apellido, Nombre | Cédula   | Fecha      | Equipo  |
 |------------------|----------|------------|---------|
-| Guilarte, Andrés | —        | 07-01-2026 | Grupo 2 |
-| Gil, Jesús       | 10       | 07-01-2026 | Grupo 2 |
+| Guilarte, Andrés | 30246084 | 07-01-2026 | Grupo 2 |
+| Gil, Jesús       | 30175126 | 07-01-2026 | Grupo 2 |
 | Hidalgo, David   | 29827224 | 07-01-2026 | Grupo 2 |
 | Jaramillo, Oscar | —        | 07-01-2026 | Grupo 2 |
 | Rodríguez, Diana | —        | 07-01-2026 | Grupo 2 |
 
 ## 🎭 Contexto del Escenario
 
-Se simula una auditoría de seguridad sobre un entorno Linux con X11, donde el objetivo es demostrar la vulnerabilidad inherente del protocolo X11 que permite la captura global de eventos de teclado sin privilegios elevados. El cliente simulado es una organización preocupada por la privacidad de sus usuarios en escritorios Linux legacy. El alcance incluye la instalación, ejecución y análisis forense de un keylogger educativo desarrollado en C, siguiendo buenas prácticas y advertencias legales.
+Se simula una auditoría de seguridad sobre un entorno Linux con X11, donde el objetivo es demostrar la vulnerabilidad inherente del protocolo X11 que permite la captura global de eventos de teclado sin privilegios elevados. 
+El cliente simulado es una organización preocupada por la privacidad de sus usuarios en escritorios Linux legacy, el alcance de ejecución del proyecto incluye la instalación, ejecución y análisis forense de un keylogger educativo desarrollado en C, siguiendo buenas prácticas y advertencias legales.
 
 ## 🎯 Objetivos
 
@@ -137,6 +138,8 @@ La metodología aplicada siguió un enfoque de **Red Team vs. Blue Team** estruc
 ## 🔍 METODOLOGÍA Y PROCEDIMIENTO
 
 La metodología se divide en **dos roles**: **Red Team (Atacante)** — responsable de desplegar y ejecutar el keylogger dentro de un entorno controlado y autorizado; y **Blue Team (Defensor)** — encargado de preparar la máquina objetivo, detectar la actividad y mitigar riesgos. A continuación se describe en detalle la fase del **Red Team** (organizada según el esquema de la `Práctica 9`) y, posteriormente, la fase del **Blue Team**.
+
+Nota: La `Práctica 9` a la cual se hace referencia en el presente aportado y mas adelante en el informe, es la elaborada por el profesor Gustavo Lara.
 
 ### A. Red Team (Atacante) — Fases y Preparación
 
@@ -213,7 +216,7 @@ ssh usuario@<IP_TARGET> dpkg -l | grep -E "libx11|libxtst" || rpm -qa | grep -E 
 ./x11_keylogger
 # Confirmar con 's' para aceptar advertencia
 
-# En el Red Team: monitorear el archivo de log
+# En el Red Team: monitorear el archivo de log para verificar el funcionamiento del keylogger instalado
 scp usuario@<IP_TARGET>:~/KeyloggerEducativoParaLinuxX11/keylog.txt ./evidence/
 ```
 
@@ -249,6 +252,8 @@ scp usuario@<IP_TARGET>:~/KeyloggerEducativoParaLinuxX11/keylog.txt evidence/$(d
 **Notas finales:** Mantener registros claros, evitar persistencia o técnicas de exfiltración en demostraciones educativas y aplicar mitigaciones tras la prueba.
 
 ---
+
+Se implementaron dos formas de delivery del código malicioso para evidenciar las diferentes maneras por las cuales atacantes hacen entrega de estos códigos en ataques reales, para la realización del presente informe se optó por usar la primera forma de entrega presentada en este documento.
 
 ### B. Blue Team (Defensor) — Preparación del Entorno
 
@@ -773,24 +778,24 @@ Este proyecto ha demostrado exitosamente la vulnerabilidad inherente del protoco
 
 #### Técnicas
 
-1. **Programación de Bajo Nivel:** Comprensión profunda de APIs de sistema y manejo de eventos
-2. **Análisis Forense:** Uso de herramientas estándar para detección de anomalías
-3. **Metodología de Pruebas:** Aplicación rigurosa de Red Team / Blue Team
-4. **Documentación Técnica:** Generación de reportes profesionales con evidencia verificable
+1. **Programación de Bajo Nivel:** Comprensión profunda de APIs de sistema y manejo de eventos.
+2. **Análisis Forense:** Uso de herramientas estándar para detección de anomalías.
+3. **Metodología de Pruebas:** Aplicación rigurosa de Red Team / Blue Team.
+4. **Documentación Técnica:** Generación de reportes profesionales con evidencia verificable.
 
 #### De Seguridad
 
-1. **Diseño vs. Implementación:** Las vulnerabilidades arquitectónicas no se corrigen con parches
-2. **Confianza Implícita:** Los modelos de seguridad legacy son incompatibles con amenazas modernas
-3. **Migración Tecnológica:** La actualización de infraestructura es una necesidad de seguridad
-4. **Defensa en Profundidad:** El monitoreo y la detección son críticos en entornos legacy
+1. **Diseño vs. Implementación:** Las vulnerabilidades arquitectónicas no se corrigen con parches.
+2. **Confianza Implícita:** Los modelos de seguridad legacy son incompatibles con amenazas modernas.
+3. **Migración Tecnológica:** La actualización de infraestructura es una necesidad de seguridad.
+4. **Defensa en Profundidad:** El monitoreo y la detección son críticos en entornos legacy.
 
 #### Académicas
 
-1. **Teoría vs. Práctica:** La validación experimental es esencial para comprender vulnerabilidades
-2. **Trabajo en Equipo:** La colaboración multidisciplinaria mejora la calidad del análisis
-3. **Ética Profesional:** La responsabilidad en el uso de conocimientos de seguridad es fundamental
-4. **Documentación:** La comunicación clara de hallazgos técnicos es una competencia crítica
+1. **Teoría vs. Práctica:** La validación experimental es esencial para comprender vulnerabilidades.
+2. **Trabajo en Equipo:** La colaboración multidisciplinaria mejora la calidad del análisis.
+3. **Ética Profesional:** La responsabilidad en el uso de conocimientos de seguridad es fundamental.
+4. **Documentación:** La comunicación clara de hallazgos técnicos es una competencia crítica.
 
 ---
 
@@ -933,9 +938,9 @@ wayland-0
 **Fecha de Creación:** 19-12-2025  
 **Última Actualización:** 07-01-2026  
 **Autores:** Guilarte, Andrés; Gil, Jesús; Hidalgo, David; Jaramillo, Oscar; Rodríguez, Diana  
-**Institución:** [Nombre de la Institución]  
+**Institución:** Universidad Católica Andrés Bello 
 **Asignatura:** Seguridad de Sistemas / Ethical Hacking  
-**Profesor:** [Nombre del Profesor]  
+**Profesores:** Ferrer, Francis; Lara, Gustavo
 
 **Clasificación:** 🔒 Uso Educativo - Confidencial  
 **Distribución:** Restringida a equipo docente y estudiantes autorizados  
