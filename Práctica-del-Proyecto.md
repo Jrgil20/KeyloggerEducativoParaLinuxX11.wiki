@@ -1,3 +1,4 @@
+
 # INFORME TÉCNICO: Práctica de Explotación en X11
 
 **Proyecto:** Keylogger Educativo y Análisis de Vulnerabilidades en Servidor Gráfico  
@@ -166,6 +167,21 @@ make
 
 ---
 
+#### Arquitectura del Keylogger y Persistencia ("Keyworker")
+
+- **Binario único:** Toda la lógica del keylogger reside en [KeyloggerEducativoParaLinuxX11/src/x11_keylogger.c](KeyloggerEducativoParaLinuxX11/src/x11_keylogger.c).
+- **Conexión y captura:** Se conecta al servidor X con `XOpenDisplay` y registra eventos mediante un callback (`record_callback()`), sin requerir privilegios elevados.
+- **Detección de foco y ventana:** `get_focused_window()` intenta `_NET_ACTIVE_WINDOW` y, en su defecto, `XGetInputFocus`; `get_window_name()` prioriza `_NET_WM_NAME`/`UTF8_STRING` y recurre a `WM_NAME`/ICCCM o `XFetchName`.
+- **Normalización de teclas:** `keysym_to_string()` traduce `KeySym` a cadenas legibles, incluyendo teclas especiales y modificadores.
+- **Registro de eventos:** `log_key_event()` escribe en `keylog.txt` con timestamp, ventana activa y tecla; opcionalmente refleja en consola fuera de modo silencioso/daemon.
+- **Ciclo de vida y seguridad:** Maneja señales para cierre limpio (`signal_handler()` y `cleanup_resources()`), y puede operar en modo background (`daemonize()`) únicamente en laboratorio.
+- **Persistencia educativa ("keyworker")** en [KeyloggerEducativoParaLinuxX11/src/persistence.h](KeyloggerEducativoParaLinuxX11/src/persistence.h):
+   - `install_autostart_entry()`: entrada en `~/.config/autostart/` para iniciar al abrir sesión gráfica.
+   - `install_systemd_service()`: servicio de usuario en `~/.config/systemd/user/`.
+   - `install_cron_job()`: tarea periódica de verificación del proceso.
+   - Gestión de estado (`STATE_NORMAL`, `STATE_SLEEP`, `STATE_SUSPENDED`) con `update_persistence_state()`, basada en señales simples (`detect_active_terminals()`, `detect_auditing_tools()`).
+- **Ámbito educativo:** Estos mecanismos de arranque se documentan para análisis y deben activarse solo en entornos autorizados, removiéndose tras la práctica.
+
 #### Fase 1 — Reconocimiento y Enumeración
 
 - Objetivo: identificar máquinas con X11/servicio de display y recoger superficie de ataque.
@@ -182,9 +198,9 @@ xdpyinfo 2>/dev/null | head -n 20
 xlsclients 2>/dev/null
 ```
 
-- **Camino Alternativo (Ingeniería Social):**
-  - Se despliega la página web **"H4CK3R CLICKER v2.0 - Sistema de Recompensas"**.
-  - Objetivo: Inducir a la víctima a descargar y ejecutar el binario simulando ser un "plugin" o "activador" para el juego.
+- **Entrega por Web (Único Camino):**
+   - El payload web es elaborado por el usuario/equipo y se publica como página **"H4CK3R CLICKER v2.0 - Sistema de Recompensas"**.
+   - Objetivo: Simular un "plugin/activador" para inducir la descarga y ejecución del binario en un entorno autorizado, manteniendo las advertencias legales visibles.
 
 ---
 
@@ -254,7 +270,7 @@ scp usuario@<IP_TARGET>:~/KeyloggerEducativoParaLinuxX11/keylog.txt evidence/$(d
 
 ---
 
-Se implementaron dos formas de delivery del código malicioso para evidenciar las diferentes maneras por las cuales atacantes hacen entrega de estos códigos en ataques reales, para la realización del presente informe se optó por usar la estrategia de la página web.
+Para esta práctica, el **único mecanismo de entrega** es el **payload web** elaborado por el usuario/equipo, publicado como página de demostración. Se utiliza la estrategia de página web para su descarga y ejecución exclusivamente en entornos autorizados, manteniendo las advertencias legales y éticas.
 
 ### B. Blue Team (Defensor) — Preparación del Entorno
 
