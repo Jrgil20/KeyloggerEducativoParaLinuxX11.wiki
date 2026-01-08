@@ -173,19 +173,6 @@ echo $XDG_SESSION_TYPE
 
 ---
 
-## 📂 Estructura del Proyecto
-
-```
-KeyloggerEducativoParaLinuxX11/
-├── README.md                 # Este archivo
-├── DOCUMENTACION.md          # Documentación técnica detallada
-├── x11_keylogger.c          # Código fuente principal
-├── Makefile                 # Sistema de compilación
-└── keylog.txt              # Archivo de log (generado en ejecución)
-```
-
----
-
 ## 📊 Comparación de Seguridad
 
 | Sistema/Protocolo | Aislamiento | Permisos Requeridos | Notificación Usuario |
@@ -227,13 +214,6 @@ Este proyecto se distribuye bajo licencia MIT con las siguientes condiciones adi
 - Prohibido el uso con fines maliciosos o ilegales
 - El autor no se hace responsable del mal uso
 - Cumplir con las leyes locales sobre seguridad informática
-
----
-
-## 👤 Autor
-
-**Jrgil20**
-- GitHub: [@Jrgil20](https://github.com/Jrgil20)
 
 ---
 
