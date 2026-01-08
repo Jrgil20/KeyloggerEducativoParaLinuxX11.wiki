@@ -140,7 +140,7 @@ La metodología aplicada siguió un enfoque de **Red Team vs. Blue Team** estruc
 
 La metodología se divide en **dos roles**: **Red Team (Atacante)** — responsable de desplegar y ejecutar el keylogger dentro de un entorno controlado y autorizado; y **Blue Team (Defensor)** — encargado de preparar la máquina objetivo, detectar la actividad y mitigar riesgos. A continuación se describe en detalle la fase del **Red Team** (organizada según el esquema de la `Práctica 9`) y, posteriormente, la fase del **Blue Team**.
 
-Nota: La `Práctica 9` a la cual se hace referencia en el presente aportado y mas adelante en el informe, es la elaborada por el profesor Gustavo Lara.
+Nota: La `Práctica 9` a la cual se hace referencia en el presente apartado y mas adelante en el informe, es la elaborada por el profesor Gustavo Lara.
 
 ### A. Red Team (Atacante) — Fases y Preparación
 
@@ -254,7 +254,7 @@ scp usuario@<IP_TARGET>:~/KeyloggerEducativoParaLinuxX11/keylog.txt evidence/$(d
 
 ---
 
-Se implementaron dos formas de delivery del código malicioso para evidenciar las diferentes maneras por las cuales atacantes hacen entrega de estos códigos en ataques reales, para la realización del presente informe se optó por usar la primera forma de entrega presentada en este documento.
+Se implementaron dos formas de delivery del código malicioso para evidenciar las diferentes maneras por las cuales atacantes hacen entrega de estos códigos en ataques reales, para la realización del presente informe se optó por usar la estrategia de la página web.
 
 ### B. Blue Team (Defensor) — Preparación del Entorno
 
