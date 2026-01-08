@@ -610,7 +610,7 @@ Se ha demostrado **empíricamente** que la arquitectura X11, diseñada en los a�
 
 **Evidencia Experimental:**
 
-| Métrica | X11 (Mint 22.2) | Wayland (Fedora 39) |
+| Métrica | X11 (LMDE 6) | Wayland (Fedora 39) |
 |:-------:|:---------------:|:-------------------:|
 | **Captura Exitosa** | ✅ 100% | ❌ 0% |
 | **Aislamiento** | ❌ Inexistente | ✅ Implementado |
