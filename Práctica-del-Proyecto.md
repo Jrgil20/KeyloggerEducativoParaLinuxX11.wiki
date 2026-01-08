@@ -11,6 +11,7 @@
 El presente informe documenta los resultados de una auditoría de seguridad controlada sobre el protocolo X11, realizada mediante el desarrollo y ejecución de un keylogger educativo. Se validó experimentalmente la ausencia de aislamiento entre aplicaciones en entornos X11, demostrando la capacidad de interceptar eventos de entrada sin privilegios administrativos. Adicionalmente, se verificó la efectividad de la migración a Wayland como medida de mitigación definitiva.
 
 **Hallazgos Principales:**
+
 - ✅ Captura exitosa de eventos de teclado en X11 sin privilegios root
 - ✅ Confirmación del aislamiento efectivo en Wayland
 - ✅ Identificación de indicadores de compromiso (IoC) detectables
@@ -114,13 +115,13 @@ Para la validación experimental se configuró el siguiente entorno de laborator
 |:----------:|:--------------:|:---:|
 | **Artefacto Desarrollado** | Keylogger basado en libX11 | Herramienta de explotación |
 | **Funciones Principales** | `XOpenDisplay`, `XQueryKeymap` | Captura de eventos |
-| **Víctima (Target A)** | Linux Mint 22.2 (Sesión X11) | Entorno vulnerable |
+| **Víctima (Target A)** | Linux Mint Debian Edition 6 (Sesión X11) | Entorno vulnerable |
 | **Entorno de Control (Target B)** | Fedora 39 (Sesión Wayland) | Validación de mitigación |
 | **Herramientas Forenses** | `lsof`, `strace`, `xev` | Análisis de detección |
 
 #### Justificación de la Selección
 
-- **Linux Mint 22.2:** Representa un entorno típico de usuario final con X11 por defecto
+- **Linux Mint Debian Edition 6:** Representa un entorno típico de usuario final con X11 por defecto
 - **Fedora 39:** Distribución que implementa Wayland de forma nativa, ideal para validar la Fase 4
 - **Herramientas forenses:** Permiten análisis de comportamiento y detección de IoC sin software adicional
 
@@ -331,12 +332,14 @@ La función `XQueryKeymap` permitió obtener un vector de 32 bytes representando
 | **Persistencia** | Registro en archivo `keylog.txt` |
 
 **Ventajas del Enfoque:**
+
 - ✅ No requiere módulos del kernel
 - ✅ No necesita acceso a `/dev/input/`
 - ✅ Funciona en espacio de usuario
 - ✅ Compatible con cualquier distribución con X11
 
 **Limitaciones Arquitectónicas:**
+
 - ❌ Alto consumo de CPU por polling continuo
 - ❌ Detectable mediante análisis de syscalls
 - ❌ Requiere conexión activa al servidor X
@@ -345,7 +348,7 @@ La función `XQueryKeymap` permitió obtener un vector de 32 bytes representando
 
 #### Configuración del Experimento
 
-**Target:** Linux Mint 22.2 Wilma (Cinnamon Desktop)  
+**Target:** Linux Mint Debian Edition 6 Wilma (Cinnamon Desktop)  
 **Sesión:** X11 (verificado con `echo $XDG_SESSION_TYPE`)  
 **Aplicaciones Objetivo:** Editor de texto (gedit) y navegador web (Firefox)
 
@@ -389,6 +392,7 @@ Se confirmó la ausencia de aislamiento entre procesos. Cualquier aplicación co
 ```
 
 **Análisis del Impacto:**
+
 - 🔴 **Confidencialidad:** CRÍTICA — Captura de contraseñas y datos sensibles
 - 🔴 **Privacidad:** CRÍTICA — Espionaje de comunicaciones privadas
 - 🟡 **Integridad:** MEDIA — Registro de comandos administrativos
@@ -489,24 +493,28 @@ strace -p 12345 -e trace=read,write,poll 2>&1 | head -n 50
 #### Estrategias de Detección Recomendadas
 
 1. **Monitoreo de Procesos:**
+
    ```bash
    # Detectar procesos con conexiones X11 sin ventanas visibles
    xlsclients -l | grep -v "has no name"
    ```
 
 2. **Análisis de Recursos:**
+
    ```bash
    # Identificar procesos con alto uso de CPU sin justificación
    top -b -n 1 | grep -E "x11|key|log"
    ```
 
 3. **Auditoría de Syscalls:**
+
    ```bash
    # Configurar auditd para monitorear accesos a /tmp/.X11-unix/
    auditctl -w /tmp/.X11-unix/ -p rwa -k x11_access
    ```
 
 4. **Análisis de Red Local:**
+
    ```bash
    # Monitorear conexiones al puerto X11 (6000+)
    netstat -tulpn | grep :60
@@ -679,6 +687,7 @@ El equipo logró **replicar el vector de ataque** y **documentar su prevención*
 #### Corto Plazo (0-3 meses)
 
 1. **Auditoría de Entornos:**
+
    ```bash
    # Inventario de sesiones X11 en producción
    for user in $(who | awk '{print $1}' | sort -u); do
@@ -687,6 +696,7 @@ El equipo logró **replicar el vector de ataque** y **documentar su prevención*
    ```
 
 2. **Implementación de Monitoreo:**
+
    ```bash
    # Configurar auditd para detección
    auditctl -w /tmp/.X11-unix/ -p rwa -k x11_monitor
@@ -706,6 +716,7 @@ El equipo logró **replicar el vector de ataque** y **documentar su prevención*
    - Migración gradual por departamentos
 
 2. **Hardening de Entornos X11 Legacy:**
+
    ```bash
    # Deshabilitar acceso remoto
    xhost -
@@ -764,12 +775,14 @@ Este proyecto ha demostrado exitosamente la vulnerabilidad inherente del protoco
 **Severidad:** 🔴 **CRÍTICA**
 
 **Justificación:**
+
 - Permite captura de credenciales sin detección inmediata
 - No requiere privilegios administrativos
 - Afecta a millones de sistemas legacy
 - La mitigación requiere cambio arquitectónico
 
 **Alcance:**
+
 - Distribuciones Linux con X11 por defecto (Ubuntu < 21.04, Mint, Debian, etc.)
 - Sistemas embebidos y legacy que no pueden migrar
 - Entornos corporativos con aplicaciones X11 críticas
@@ -840,7 +853,7 @@ Este proyecto ha demostrado exitosamente la vulnerabilidad inherente del protoco
 
 ### Distribuciones Utilizadas
 
-- [Linux Mint 22.2 "Wilma"](https://linuxmint.com/) — Distribución objetivo con X11
+- [Linux Mint Debian Edition 6](https://linuxmint.com/) — Distribución objetivo con X11
 - [Fedora 39 Workstation](https://getfedora.org/workstation/) — Distribución de control con Wayland
 - [Kali Linux 2023.3](https://www.kali.org/) — Distribución para pruebas de seguridad
 
@@ -878,15 +891,15 @@ Las capturas de pantalla obligatorias según la metodología incluyen:
 
 ### Anexo E: Configuraciones de Entorno
 
-#### Linux Mint 22.2 (Target A - Vulnerable)
+#### Linux Mint Debian Edition 6 (Target A - Vulnerable)
 
 ```bash
 # Información del sistema
 $ cat /etc/os-release
-NAME="Linux Mint"
-VERSION="22.2 (Wilma)"
+NAME="LMDE 6"
+VERSION="6"
 ID=linuxmint
-ID_LIKE="ubuntu debian"
+ID_LIKE="debian"
 
 # Verificación de sesión X11
 $ echo $XDG_SESSION_TYPE
@@ -920,7 +933,7 @@ wayland-0
 ### Anexo F: Cronología del Proyecto
 
 | Fecha | Fase | Actividad | Estado |
-|:-----:|:----:|:---------:|:------:|
+| :-----: | :----: | :---------: | :------: |
 | 2025-12-01 | Planificación | Definición de objetivos y alcance | ✅ Completado |
 | 2025-12-05 | Desarrollo | Implementación del keylogger en C | ✅ Completado |
 | 2025-12-10 | Pruebas | Validación en Linux Mint (X11) | ✅ Completado |
